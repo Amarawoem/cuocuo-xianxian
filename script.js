@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const wrap = $("characterWrap"), speech = $("speech"), room = $("room");
-let food=70, clean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer;
+let food=70, clean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
 const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
 const lines = {
   "脑袋":["嗯？检测到戳戳。","脑袋是用来思考的啦！","嘿嘿，轻一点。","今天的脑袋也在认真运转。","你是在检查我的天线吗？","报告：脑袋完好无损！"],
@@ -33,22 +33,33 @@ function resetEscape(){
   escaped=false;wrap.classList.remove("escape","alert");$("escapeNote").textContent="";
   pokes=0;wrap.style.left="42%";say("我回来啦……刚才跑得有点累。");
 }
+// Gentle taps are friendly. Only a rapid burst of repeated taps triggers the escape protocol.
 document.querySelectorAll(".hit,.arm,.leg").forEach(el=>{
   el.addEventListener("click",()=>{
-    if(escaped)return;
+    if(escaped || wrap.classList.contains("sleeping")) return;
     const part=el.dataset.part||"脑袋";
-    pokes++;
+    const now=Date.now();
+    pokeWindow=pokeWindow.filter(t=>now-t<3500);
+    pokeWindow.push(now);
+    pokes=pokeWindow.length;
     if(pokes>=5){
-      escaped=true;wrap.classList.add("alert","escape");
-      say("危险！启动逃跑协议！！");$("escapeNote").textContent="弦弦逃跑了！等一会儿再回来吧～";
-      clearTimeout(escapeTimer);escapeTimer=setTimeout(resetEscape,4200);
+      escaped=true;wrap.classList.remove("alert");wrap.classList.add("alert","escape");
+      say("呜哇！戳戳太密集啦，我先躲一下！");
+      $("escapeNote").textContent="弦弦跑去安全角落啦，过一会儿就回来～";
+      clearTimeout(escapeTimer);escapeTimer=setTimeout(()=>{pokeWindow=[];resetEscape()},4200);
     }else if(pokes>=3){
-      wrap.classList.add("alert");say(pick(["等、等等……我开始警戒了！","戳戳频率过高！请稍后再试！","我的小脑袋需要缓冲时间！"]));
+      wrap.classList.add("alert");
+      say(pick(["慢一点嘛，我收到啦！","连续戳戳有点痒！","给我的小脑袋一点缓冲时间嘛～"]));
+      clearTimeout(window.alertTimer);
+      window.alertTimer=setTimeout(()=>wrap.classList.remove("alert"),900);
     }else{
       say(pick(lines[part]||lines["脑袋"]));
-      wrap.classList.add("alert");
-      setTimeout(()=>{if(!escaped&&pokes<3)wrap.classList.remove("alert")},1100);
+      wrap.classList.add("touched");
+      clearTimeout(window.touchTimer);
+      window.touchTimer=setTimeout(()=>wrap.classList.remove("touched"),500);
     }
+    clearTimeout(window.pokeResetTimer);
+    window.pokeResetTimer=setTimeout(()=>{pokeWindow=[];pokes=0;wrap.classList.remove("alert")},3500);
   });
 });
 const foodLines={
