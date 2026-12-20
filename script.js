@@ -68,19 +68,24 @@ const foodLines={
   meat:["肉肉来啦！好吃！","蛋白质补给成功！","今天也有力气干活啦！"],
   veggies:["蔬菜也很重要，营养均衡！","绿色小伙伴集合！","脆脆的蔬菜真不错！"]
 };
+function feed(kind,amount){
+  if(food>=98){say(pick(["已经饱饱啦！先休息一会儿～","肚子装满了，真的吃不下啦！","嗝……小弦弦需要消化时间！"]));return}
+  change("food",Math.min(amount,100-food));
+  say(pick(foodLines[kind]));
+}
 document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
   if(escaped){say("我还在躲着呢……等我回来！");return}
   switch(btn.dataset.action){
-    case "rice":change("food",18);say(pick(foodLines.rice));break;
-    case "bread":change("food",12);say(pick(foodLines.bread));break;
-    case "meat":change("food",20);say(pick(foodLines.meat));break;
-    case "veggies":change("food",14);say(pick(foodLines.veggies));break;
+    case "rice":feed("rice",18);break;
+    case "bread":feed("bread",12);break;
+    case "meat":feed("meat",20);break;
+    case "veggies":feed("veggies",14);break;
     case "bath":change("clean",35);say(pick(["泡泡浴完成！香喷喷～ 🫧","洗掉今天的灰尘啦！","水温刚刚好，舒服！","洗完澡要穿干净衣服！"]));break;
     case "toilet":say(pick(["厕所使用完毕！生活系统运行正常。","咳咳，私人时间！","洗手也完成啦，卫生习惯满分！"]));break;
     case "sleep":
       if(wrap.classList.contains("sleeping")) break;
       wrap.classList.add("sleeping");
-      wrap.style.left="68%";
+      wrap.style.left="78%";
       say(pick(["我要躺好啦……晚安。","枕头软软的，被子也暖暖的……","今天辛苦啦，陪我睡一会儿吧。"]));
       clearTimeout(sleepTimer);
       sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");wrap.style.left="42%";say("早上好！睡饱了，精神充满啦！")},6000);
