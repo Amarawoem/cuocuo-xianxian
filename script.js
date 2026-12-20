@@ -107,11 +107,7 @@ $("lampBtn").addEventListener("click",()=>{
   $("lampBtn").textContent=lights?"💡":"🌙";
   say(lights?pick(["房间亮起来啦！","灯光暖暖的，好喜欢。","看得清楚啦，谢谢！"]):pick(["晚安灯光模式。","暗一点也很舒服。","小夜灯模式启动。"]));
 });
-setInterval(()=>{
-  if(!escaped && !wrap.classList.contains("sleeping")){
-    food=Math.max(0,food-.25);
-    energy=Math.max(0,energy-.45);
-    // Amara bug: a tiny autonomous roommate.
+// Amara bug: a tiny autonomous roommate.
 const bug=$("amaraBug");
 let bugTimer;
 function bugWander(){
@@ -125,7 +121,11 @@ function bugWander(){
   else{bug.style.left=(8+Math.random()*82)+"%";bug.style.top=(72+Math.random()*20)+"%";bug.textContent="🐛";}
 }
 if(bug){bug.addEventListener("click",()=>{say(pick(["虫虫被戳到了！蠕动加速！","虫虫：啵！你好呀！","虫虫正在巡逻自己的领地。","虫虫：我才不是一条普通的虫！"]));bug.classList.add("wiggle");setTimeout(()=>bug.classList.remove("wiggle"),700);});bugTimer=setInterval(bugWander,5200);setTimeout(bugWander,1200);}
-update();
+setInterval(()=>{
+  if(!escaped && !wrap.classList.contains("sleeping")){
+    food=Math.max(0,food-.25);
+    energy=Math.max(0,energy-.45);
+    
     if(energy<15 && Math.random()<.25)say(pick(["哈欠……眼皮有点重。","我想在小床上躺一会儿……","精神电量低低的，可以睡觉吗？"]));
     else if(food<15 && Math.random()<.15)say("肚子咕噜咕噜……是不是快到饭点了？");
   }
