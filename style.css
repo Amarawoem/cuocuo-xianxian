@@ -37,3 +37,6 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 .character-wrap.sleeping:after{content:"💤";position:absolute;z-index:12;top:28px;left:92px;font-size:25px;animation:sleepyFloat 1.8s infinite}
 .character-wrap.sleeping .speech{top:-24px}
 @media(max-width:480px){.character-wrap.sleeping{left:66%!important}.character-wrap.sleeping .character{transform:rotate(90deg) scale(.68)}}
+
+.character-wrap.touched:before{content:"☝️";position:absolute;z-index:15;left:50%;top:18px;transform:translate(-50%,-100%);font-size:25px;animation:petTap .5s ease-out both;pointer-events:none}
+@keyframes petTap{0%{opacity:0;transform:translate(-50%,0) scale(.8)}35%{opacity:1;transform:translate(-50%,-8px) scale(1.08)}100%{opacity:0;transform:translate(-50%,-17px) scale(1)}}
