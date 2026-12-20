@@ -80,6 +80,12 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
     case "bread":feed("bread",12);break;
     case "meat":feed("meat",20);break;
     case "veggies":feed("veggies",14);break;
+    case "toy":
+      if(wrap.classList.contains("sleeping")){say("嘘……我还在睡觉呢。");break;}
+      wrap.classList.remove("playing");void wrap.offsetWidth;wrap.classList.add("playing");
+      say(pick(["小熊熊，来玩抛接球！","玩具时间！嘿嘿！","接住虫虫丢来的小球！","今天也要认真玩耍！"]));
+      clearTimeout(window.playTimer);window.playTimer=setTimeout(()=>wrap.classList.remove("playing"),2400);
+      break;
     case "bath":change("clean",35);say(pick(["泡泡浴完成！香喷喷～ 🫧","洗掉今天的灰尘啦！","水温刚刚好，舒服！","洗完澡要穿干净衣服！"]));break;
     case "toilet":say(pick(["厕所使用完毕！生活系统运行正常。","咳咳，私人时间！","洗手也完成啦，卫生习惯满分！"]));break;
     case "sleep":
@@ -105,7 +111,21 @@ setInterval(()=>{
   if(!escaped && !wrap.classList.contains("sleeping")){
     food=Math.max(0,food-.25);
     energy=Math.max(0,energy-.45);
-    update();
+    // Amara bug: a tiny autonomous roommate.
+const bug=$("amaraBug");
+let bugTimer;
+function bugWander(){
+  if(!bug)return;
+  bug.classList.remove("on-pet","near-mouth","on-bed");
+  const sleeping=wrap.classList.contains("sleeping");
+  const roll=Math.random();
+  if(sleeping){bug.classList.add("on-bed");bug.style.left=(62+Math.random()*15)+"%";bug.style.top=(72+Math.random()*8)+"%";bug.textContent="🐛";}
+  else if(roll<.38){bug.classList.add("on-pet");bug.style.left=(39+Math.random()*15)+"%";bug.style.top=(42+Math.random()*13)+"%";bug.textContent="🐛";}
+  else if(roll<.55){bug.classList.add("near-mouth");bug.style.left="49%";bug.style.top="37%";bug.textContent="🐛";say("虫虫：让我检查一下弦弦的脸！");}
+  else{bug.style.left=(8+Math.random()*82)+"%";bug.style.top=(72+Math.random()*20)+"%";bug.textContent="🐛";}
+}
+if(bug){bug.addEventListener("click",()=>{say(pick(["虫虫被戳到了！蠕动加速！","虫虫：啵！你好呀！","虫虫正在巡逻自己的领地。","虫虫：我才不是一条普通的虫！"]));bug.classList.add("wiggle");setTimeout(()=>bug.classList.remove("wiggle"),700);});bugTimer=setInterval(bugWander,5200);setTimeout(bugWander,1200);}
+update();
     if(energy<15 && Math.random()<.25)say(pick(["哈欠……眼皮有点重。","我想在小床上躺一会儿……","精神电量低低的，可以睡觉吗？"]));
     else if(food<15 && Math.random()<.15)say("肚子咕噜咕噜……是不是快到饭点了？");
   }
