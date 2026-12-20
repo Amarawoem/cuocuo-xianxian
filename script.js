@@ -78,8 +78,12 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
     case "bath":change("clean",35);say(pick(["泡泡浴完成！香喷喷～ 🫧","洗掉今天的灰尘啦！","水温刚刚好，舒服！","洗完澡要穿干净衣服！"]));break;
     case "toilet":say(pick(["厕所使用完毕！生活系统运行正常。","咳咳，私人时间！","洗手也完成啦，卫生习惯满分！"]));break;
     case "sleep":
-      change("energy",55);
-      say(pick(["晚安……呼噜……精神充电中。","睡个好觉，醒来又是元气弦弦！","枕头软软的，我要睡啦……","充电完成！谢谢你准备的小床。"]));
+      if(wrap.classList.contains("sleeping")) break;
+      wrap.classList.add("sleeping");
+      wrap.style.left="68%";
+      say(pick(["我要躺好啦……晚安。","枕头软软的，被子也暖暖的……","今天辛苦啦，陪我睡一会儿吧。"]));
+      clearTimeout(sleepTimer);
+      sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");wrap.style.left="42%";say("早上好！睡饱了，精神充满啦！")},6000);
       break;
     case "outfit":
       outfit=(outfit+1)%4;
@@ -93,7 +97,7 @@ $("lampBtn").addEventListener("click",()=>{
   say(lights?pick(["房间亮起来啦！","灯光暖暖的，好喜欢。","看得清楚啦，谢谢！"]):pick(["晚安灯光模式。","暗一点也很舒服。","小夜灯模式启动。"]));
 });
 setInterval(()=>{
-  if(!escaped){
+  if(!escaped && !wrap.classList.contains("sleeping")){
     food=Math.max(0,food-.25);
     energy=Math.max(0,energy-.45);
     update();
