@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4e8d7">
+  <title>搓搓弦弦 · Xianxian's little room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">A TINY DIGITAL LIFE</p><h1>搓搓弦弦 <span>✦</span></h1></div>
+      <button id="lampBtn" class="icon-button" aria-label="开关房间灯">💡</button>
+    </header>
+
+    <section class="room" id="room" aria-label="弦弦温暖的小房间">
+      <div class="window"><div class="moon">☾</div><div class="stars">✦　·　✧</div></div>
+      <div class="shelf"><span>📚</span><span>🪴</span><span>🧸</span></div>
+      <div class="room-title">弦弦的小窝</div>
+      <div class="lamp-glow"></div>
+      <div class="bed"><div class="pillow"></div><div class="blanket"></div><span>zzz</span></div>
+      <div class="rug"></div>
+
+      <div class="character-wrap" id="characterWrap">
+        <div class="speech" id="speech" aria-live="polite">欢迎来到我的小房间！</div>
+        <div class="hammer" id="hammer">🔨</div>
+        <div class="character" id="character" aria-label="弦弦，可以戳戳不同部位">
+          <div class="ear ear-left"></div><div class="ear ear-right"></div>
+          <div class="arm arm-left" data-part="左手"></div><div class="arm arm-right" data-part="右手"></div>
+          <div class="leg leg-left" data-part="左脚"></div><div class="leg leg-right" data-part="右脚"></div>
+          <button class="head hit" data-part="脑袋" aria-label="戳弦弦的脑袋"><span class="eyes">•　•</span><span class="cheeks">·　·</span></button>
+          <button class="body hit" data-part="肚子" aria-label="戳弦弦的肚子">弦</button>
+        </div>
+      </div>
+      <div class="floor"></div>
+      <div class="escape-note" id="escapeNote"></div>
+    </section>
+
+    <section class="status panel">
+      <div class="status-head"><strong>弦弦的日常</strong><span id="mood">心情：开心 ✨</span></div>
+      <div class="meters">
+        <label>🍚 饱腹 <span id="foodValue">70</span><span class="meter"><i id="foodBar"></i></span></label>
+        <label>🫧 清洁 <span id="cleanValue">85</span><span class="meter"><i id="cleanBar"></i></span></label>
+        <label>⚡ 精神 <span id="energyValue">80</span><span class="meter"><i id="energyBar"></i></span></label>
+      </div>
+    </section>
+
+    <section class="panel actions">
+      <h2>照顾弦弦</h2>
+      <div class="action-grid">
+        <button data-action="rice">🍚 <span>米饭</span></button>
+        <button data-action="bread">🍞 <span>面包</span></button>
+        <button data-action="meat">🥩 <span>肉肉</span></button>
+        <button data-action="veggies">🥦 <span>蔬菜</span></button>
+        <button data-action="bath">🛁 <span>洗澡</span></button>
+        <button data-action="toilet">🚽 <span>厕所</span></button>
+        <button data-action="sleep">🛏️ <span>睡一觉</span></button>
+        <button data-action="outfit">👕 <span>换装</span></button>
+      </div>
+    </section>
+
+    <footer>轻轻戳戳可以，连续猛戳会触发逃跑协议。请给弦弦留一点休息时间 ♡</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
