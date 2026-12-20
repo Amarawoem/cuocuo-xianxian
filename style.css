@@ -13,3 +13,11 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 .panel{background:#fffaf3;border:1px solid #f0e4d5;border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 5px 18px #7053330b}.status-head{display:flex;justify-content:space-between;gap:10px;font-size:13px}.status-head span{color:#ad8b66}.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.meters label{font-size:11px;display:grid;grid-template-columns:auto 1fr;gap:5px;align-items:center}.meter{grid-column:1/3;height:7px;border-radius:10px;background:#eee4d8;overflow:hidden}.meter i{display:block;height:100%;width:70%;background:#9eae8a;border-radius:10px;transition:width .3s}
 .actions h2{font-size:15px;margin:0 0 12px}.action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.action-grid button{border:1px solid #eee1d1;background:#fff;border-radius:13px;padding:11px 5px;color:#665849;display:flex;flex-direction:column;gap:5px;align-items:center;font-size:22px;transition:transform .15s,background .15s}.action-grid button span{font-size:11px}.action-grid button:hover{transform:translateY(-2px);background:#fff5e8}footer{text-align:center;font-size:11px;color:#a18f7c;padding:16px 5px}
 @media(max-width:480px){.room{height:380px}.window{transform:scale(.8);transform-origin:top left}.bed{transform:scale(.8);transform-origin:bottom right}.meters{gap:6px}.meters label{font-size:10px}.character-wrap{left:40%}.action-grid{gap:7px}}
+
+/* Low-energy sleepy appearance */
+.character-wrap.tired .character{transform:translateY(7px) scaleY(.97);transform-origin:bottom center;filter:saturate(.82)}
+.character-wrap.tired .head{transform:rotate(-5deg)}
+.character-wrap.tired .eyes{letter-spacing:2px}
+.character-wrap.tired .speech{background:#f5f0e8}
+.character-wrap.tired .character:after{content:"💤";position:absolute;top:-13px;right:22px;font-size:19px;animation:sleepyFloat 1.8s ease-in-out infinite}
+@keyframes sleepyFloat{0%,100%{transform:translateY(3px);opacity:.65}50%{transform:translateY(-8px);opacity:1}}
