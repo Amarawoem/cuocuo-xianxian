@@ -157,10 +157,19 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
     case "toilet":say(pick(["厕所使用完毕！生活系统运行正常。","咳咳，私人时间！","洗手也完成啦，卫生习惯满分！"]));break;
     case "sleep":
       if(wrap.classList.contains("sleeping")) break;
-      wrap.classList.add("sleeping");amaraWrap.classList.add("sleeping");room.classList.add("sleeping-together");
-      say(pick(["我要躺好啦……晚安。","枕头软软的，被子也暖暖的……","今天辛苦啦，陪我睡一会儿吧。"]));
+      // Sleep uses the same cozy hideout pose: two little heads peek out above one shared quilt.
+      wrap.classList.add("sleeping","comfort-hide");
+      amaraWrap.classList.add("sleeping","comfort-hide");
+      room.classList.add("comfort-mode");
+      say(pick(["我要躲进被窝啦……晚安。","只露出两个小脑袋，睡觉觉……","今天辛苦啦，来被窝里休息一会儿吧。"]));
       clearTimeout(sleepTimer);
-      sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");amaraWrap.classList.remove("sleeping");room.classList.remove("sleeping-together");say("早上好！两个人都睡饱啦！")},6000);
+      sleepTimer=setTimeout(()=>{
+        change("energy",55);
+        wrap.classList.remove("sleeping","comfort-hide");
+        amaraWrap.classList.remove("sleeping","comfort-hide");
+        room.classList.remove("comfort-mode");
+        say("早上好！两个人都睡饱啦！");
+      },6000);
       break;
     case "outfit": dress("xian");break;
   }
