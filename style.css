@@ -299,3 +299,55 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 .character-wrap.outfit-show .body,
 .amara-wrap.outfit-show .amara-body{animation:fabricTwirl .45s ease-in-out 3}
 @keyframes fabricTwirl{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16) saturate(1.08)}}
+
+
+/* Sleep borrows the hideout pose: only two little heads peek above the quilt.
+   Turn the bed upright so it sits neatly beside the shared blanket. */
+.room.comfort-mode .bed{
+  z-index:17;
+  width:104px;
+  height:250px;
+  right:8%;
+  bottom:8%;
+  border-radius:18px 18px 8px 8px;
+}
+.room.comfort-mode .pillow{
+  left:18px;
+  top:12px;
+  width:54px;
+  height:38px;
+  transform:none;
+  border-radius:12px;
+}
+.room.comfort-mode .pillow-right{display:none}
+.room.comfort-mode .blanket{
+  left:8px;
+  right:8px;
+  top:58px;
+  width:auto;
+  height:166px;
+  border-radius:13px;
+}
+.room.comfort-mode .bed span{
+  right:12px;
+  top:auto;
+  bottom:-27px;
+}
+@media(max-width:480px){
+  .room.comfort-mode .bed{
+    width:92px;
+    height:220px;
+    right:6%;
+    bottom:9%;
+    transform:none;
+  }
+  .room.comfort-mode .pillow{
+    left:15px;
+    width:48px;
+    height:34px;
+  }
+  .room.comfort-mode .blanket{
+    top:52px;
+    height:142px;
+  }
+}
