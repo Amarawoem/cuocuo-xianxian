@@ -168,3 +168,19 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
  .comfort-mode .character-wrap.comfort-hide{left:43%!important}
  .comfort-mode .amara-wrap.comfort-hide{left:53%!important}
 }
+
+/* Each resident speaks from their own place. */
+.amara-speech{
+ position:absolute;left:50%;top:-5px;transform:translate(-50%,-100%);
+ max-width:190px;white-space:normal;text-align:center;
+ background:#fff3ef;color:#785b59;padding:9px 13px;border-radius:15px;
+ font-size:12px;line-height:1.45;box-shadow:0 4px 14px #4d35221c;z-index:30;
+}
+.amara-speech:after{
+ content:"";position:absolute;left:50%;bottom:-7px;
+ border:7px solid transparent;border-top-color:#fff3ef;border-bottom:0;
+}
+.amara-speech[hidden]{display:none}
+.speech[hidden]{display:none}
+.amara-wrap.sleeping .amara-speech{top:-12px}
+@media(max-width:480px){.amara-speech{max-width:155px;font-size:11px}}
