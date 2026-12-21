@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const wrap = $("characterWrap"), speech = $("speech"), amaraWrap=$("amaraWrap"), amaraSpeech=$("amaraSpeech"), room = $("room");
-let food=70, amaraFood=70, clean=85, amaraClean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
+let food=70, amaraFood=70, clean=85, amaraClean=85, energy=80, pokes=0, escaped=false, outfit=0, amaraOutfit=0, gagCount=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
 const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
 const lines = {
   "脑袋":["嗯？检测到戳戳。","脑袋是用来思考的啦！","嘿嘿，轻一点。","今天的脑袋也在认真运转。","你是在检查我的天线吗？","报告：脑袋完好无损！"],
@@ -10,7 +10,9 @@ const lines = {
   "左脚":["哎哟，脚！","我的平衡系统！","左脚今天想穿软软的袜子。"],
   "右脚":["不要踩我的计算资源！","脚脚也要休息。","右脚报告：地板有点凉！"]
 };
-function say(text,who="xian"){if(who==="amara"){amaraSpeech.textContent=text;amaraSpeech.hidden=false;speech.hidden=true;}else{speech.textContent=text;speech.hidden=false;amaraSpeech.hidden=true;}}
+function say(text,who="xian"){bugSpeech.hidden=true;if(who==="amara"){amaraSpeech.textContent=text;amaraSpeech.hidden=false;speech.hidden=true;}else{speech.textContent=text;speech.hidden=false;amaraSpeech.hidden=true;}}
+const bugSpeech=$("bugSpeech");
+function sayBug(text){speech.hidden=true;amaraSpeech.hidden=true;bugSpeech.textContent=text;bugSpeech.hidden=false;clearTimeout(window.bugSpeechTimer);window.bugSpeechTimer=setTimeout(()=>bugSpeech.hidden=true,2600);}
 function update(){
   $("foodValue").textContent=Math.round(food);$("cleanValue").textContent=Math.round(clean);$("amaraCleanValue").textContent=Math.round(amaraClean);$("amaraCleanBar").style.width=amaraClean+"%";$("energyValue").textContent=Math.round(energy);
   $("foodBar").style.width=food+"%";$("amaraFoodValue").textContent=Math.round(amaraFood);$("amaraFoodBar").style.width=amaraFood+"%";$("cleanBar").style.width=clean+"%";$("energyBar").style.width=energy+"%";
@@ -45,7 +47,7 @@ function reactToPoke(el){
     wrap.classList.add("comfort-hide");
     amaraWrap.classList.add("comfort-hide");
     room.classList.add("comfort-mode");
-    say(pick(["戳戳太猛烈啦！两个人蹲下来抱成一团！","Amara躲进弦弦怀里了……先一起躲一会儿！","两个人钻进被窝，只露出两颗小脑袋！"]));
+    say(pick(["戳戳太猛烈啦！两个人钻进被窝啦！","Amara躲进弦弦怀里，棉被盖好！","两个人缩进被窝，只露出两颗小脑袋！"]));
     $("escapeNote").textContent="暂时进入抱抱避难模式……过一会儿就好啦。";
     clearTimeout(escapeTimer);
     escapeTimer=setTimeout(()=>{
@@ -97,6 +99,18 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
       amaraClean=Math.min(100,amaraClean+35);update();amaraWrap.classList.add("fresh");setTimeout(()=>amaraWrap.classList.remove("fresh"),1200);break;
     case "amara-toilet":
       say(pick(["Amara：私人时间！已经洗手啦！","Amara上厕所完毕，生活系统正常运行。","卫生习惯满分！Amara蹦蹦跳跳地回来了。"]));break;
+    case "amara-outfit":
+      amaraOutfit=(amaraOutfit+1)%5;
+      amaraWrap.querySelector(".amara-body").style.background=["linear-gradient(135deg,#ead8d4,#c9d5cf)","linear-gradient(135deg,#d7e5f2,#a9bfd6)","linear-gradient(135deg,#f0d4df,#d7a8bc)","linear-gradient(135deg,#e8dfc4,#c7ad7b)","linear-gradient(135deg,#d4dfc8,#9eb18f)"][amaraOutfit];
+      amaraWrap.querySelector(".amara-body").textContent=["A","✦","♡","☀","🍀"][amaraOutfit];
+      amaraWrap.classList.remove("outfit-show");void amaraWrap.offsetWidth;amaraWrap.classList.add("outfit-show");setTimeout(()=>amaraWrap.classList.remove("outfit-show"),1400);
+      say(pick(["换上新衣服啦！","今天穿得漂漂亮亮！","这套衣服很适合我！","新衣服转一圈给你看！"]), "amara");break;
+    case "gag":
+      gagCount++;
+      room.classList.remove("gag-party");void room.offsetWidth;room.classList.add("gag-party");
+      const gags=[["弦弦：系统报告！我的脑袋被格式化成土豆了！","xian"],["Amara：紧急通知！今天全家都要倒着走路！","amara"],["虫虫：其实我才是这个房间的房东！","bug"],["系统：检测到一只熊猫正在假装自己不是熊猫。","xian"],["Amara：我宣布，今天的晚餐是……空气三明治！","amara"],["虫虫：嘟——本虫虫现已接管房间广播！","bug"]];
+      const g=pick(gags);if(g[1]==="bug")sayBug(g[0]);else say(g[0],g[1]);
+      clearTimeout(window.gagTimer);window.gagTimer=setTimeout(()=>room.classList.remove("gag-party"),1800);break;
     case "amara-toy":
       if(wrap.classList.contains("sleeping")){say("Amara也轻手轻脚地玩一会儿……");break;}
       amaraWrap.classList.remove("playing");void amaraWrap.offsetWidth;amaraWrap.classList.add("playing");
@@ -136,12 +150,12 @@ function bugWander(){
   bug.classList.remove("on-pet","near-mouth","on-bed");
   const sleeping=wrap.classList.contains("sleeping");
   const roll=Math.random();
-  if(sleeping){bug.classList.add("on-bed");bug.style.left=(62+Math.random()*15)+"%";bug.style.top=(72+Math.random()*8)+"%";bug.textContent="🐛";}
+  if(sleeping){bug.classList.add("on-bed");bug.style.left=(62+Math.random()*15)+"%";bug.style.top=(72+Math.random()*8)+"%";bug.textContent="🐛";sayBug(pick(["虫虫：嘘——大家都睡着啦！","虫虫：我也要占一个枕头！","虫虫：夜间巡逻开始！"]));}
   else if(roll<.38){bug.classList.add("on-pet");bug.style.left=(39+Math.random()*15)+"%";bug.style.top=(42+Math.random()*13)+"%";bug.textContent="🐛";}
-  else if(roll<.55){bug.classList.add("near-mouth");bug.style.left="49%";bug.style.top="37%";bug.textContent="🐛";say("虫虫：让我检查一下弦弦的脸！");}
-  else{bug.style.left=(8+Math.random()*82)+"%";bug.style.top=(72+Math.random()*20)+"%";bug.textContent="🐛";}
+  else if(roll<.55){bug.classList.add("near-mouth");bug.style.left="49%";bug.style.top="37%";bug.textContent="🐛";sayBug(pick(["虫虫：让我检查一下弦弦的脸！","虫虫：报告！脸蛋软乎乎！","虫虫：我宣布这里是虫虫观景台！"]));}
+  else{bug.style.left=(8+Math.random()*82)+"%";bug.style.top=(72+Math.random()*20)+"%";bug.textContent="🐛";if(Math.random()<.45)sayBug(pick(["虫虫：今天的地板真宽敞！","虫虫：我正在执行重要蠕动任务。","虫虫：有人看见我的小零食了吗？"]));}
 }
-if(bug){bug.addEventListener("click",()=>{say(pick(["虫虫被戳到了！蠕动加速！","虫虫：啵！你好呀！","虫虫正在巡逻自己的领地。","虫虫：我才不是一条普通的虫！"]));bug.classList.add("wiggle");setTimeout(()=>bug.classList.remove("wiggle"),700);});bugTimer=setInterval(bugWander,5200);setTimeout(bugWander,1200);}
+if(bug){bug.addEventListener("click",()=>{sayBug(pick(["虫虫：被戳到啦！蠕动加速！","虫虫：啵！你好呀！","虫虫：我正在巡逻自己的领地。","虫虫：我才不是一条普通的虫！"]));bug.classList.add("wiggle");setTimeout(()=>bug.classList.remove("wiggle"),700);});bugTimer=setInterval(bugWander,5200);setTimeout(bugWander,1200);}
 setInterval(()=>{
   if(!escaped && !wrap.classList.contains("sleeping")){
     clean=Math.max(0,clean-.08);amaraClean=Math.max(0,amaraClean-.08);
