@@ -327,3 +327,29 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
   .blanket{top:49px;height:110px}
   .comfort-mode .comfort-quilt{right:2%;width:184px;height:76px;bottom:14%;transform:none}
 }
+
+
+/* Tuck both sleepy roommates toward the middle of the bed.
+   Xian gets a proper share of the mattress too — no more dangling at the edge! */
+.comfort-mode .character-wrap.comfort-hide{
+  left:72%!important;
+  bottom:22%!important;
+}
+.comfort-mode .amara-wrap.comfort-hide{
+  left:83%!important;
+  bottom:22%!important;
+}
+.comfort-mode .comfort-quilt{
+  right:0!important;
+  width:210px!important;
+  left:auto!important;
+}
+@media(max-width:480px){
+  .comfort-mode .character-wrap.comfort-hide{left:71%!important}
+  .comfort-mode .amara-wrap.comfort-hide{left:82%!important}
+  .comfort-mode .comfort-quilt{
+    right:0!important;
+    width:184px!important;
+    left:auto!important;
+  }
+}
