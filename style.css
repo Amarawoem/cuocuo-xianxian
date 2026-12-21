@@ -101,3 +101,44 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 @keyframes bugCrawl{from{margin-left:-2px}to{margin-left:3px}}
 @keyframes bugPeek{from{transform:translateY(0) rotate(-10deg)}to{transform:translateY(-8px) rotate(12deg)}}
 @keyframes bugWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+
+/* Twin residents and feeding animation */
+.bed{width:260px;height:104px;right:4%;bottom:15%}
+.pillow{width:38px;height:54px;top:12px;transform:rotate(90deg);border-radius:12px}
+.pillow-left{left:12px}.pillow-right{left:66px}
+.blanket{right:8px;width:165px;height:70px}
+.name-tag,.amara-name{position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:12;padding:3px 9px;border-radius:10px;background:#fff8e9;color:#88745d;font-size:11px;white-space:nowrap}
+.mouth{position:absolute;left:31px;top:43px;font-size:13px;color:#8d7c6c;pointer-events:none}.head:after{display:none}
+.amara-wrap{position:absolute;z-index:4;left:25%;bottom:12%;width:140px;height:195px;transform:translateX(-50%);transition:left .7s ease}
+.amara-name{background:#fff3ef;color:#a87979}
+.amara-character{position:absolute;inset:36px 0 0}
+.amara-head{position:absolute;top:0;left:34px;width:72px;height:70px;border-radius:43%;background:linear-gradient(145deg,#fff8f4,#e9d5d0);box-shadow:inset 0 -4px #ddc6c0,0 4px 8px #59402a22}
+.amara-eyes{position:absolute;top:25px;left:17px;font-size:14px;color:#51483f}
+.amara-mouth{position:absolute;left:29px;top:41px;font-size:13px;color:#9a7772}
+.amara-body{position:absolute;top:66px;left:40px;width:60px;height:68px;border-radius:20px;background:linear-gradient(135deg,#ead8d4,#c9d5cf);display:grid;place-items:center;color:#a07c77;font-weight:800}
+.amara-ear{position:absolute;top:2px;left:35px;width:15px;height:20px;border-radius:50%;background:#ead8d4}
+.amara-arm{position:absolute;top:77px;width:17px;height:47px;border-radius:15px;background:#ead8d4}
+.amara-arm.left{left:25px;transform:rotate(18deg)}.amara-arm.right{right:25px;transform:rotate(-18deg)}
+.amara-leg{position:absolute;top:126px;width:21px;height:42px;border-radius:14px;background:#d9cbc3}
+.amara-leg.left{left:42px}.amara-leg.right{right:37px}
+.amara-cover{display:none}
+.amara-wrap.sleeping{left:83%!important;bottom:13%!important;z-index:7}
+.amara-wrap.sleeping .amara-character{transform:rotate(-90deg) scale(.62);transform-origin:50% 52%;top:0}
+.amara-wrap.sleeping .amara-cover{display:block;position:absolute;z-index:5;left:72px;top:66px;width:64px;height:56px;border-radius:14px;background:linear-gradient(145deg,#d9c1bd,#b7c8bf);border:3px solid #f3e7df}
+.amara-wrap.sleeping:after{content:"💤";position:absolute;z-index:12;top:20px;left:102px;font-size:22px}
+.character-wrap.sleeping{left:66%!important;bottom:13%!important}
+.character-wrap.sleeping .character{transform:rotate(-90deg) scale(.58)!important;transform-origin:50% 52%;top:8px}
+.character-wrap.sleeping .sleep-cover{left:75px;top:73px;width:68px;height:58px}
+.character-wrap.sleeping .name-tag,.amara-wrap.sleeping .amara-name{display:none}
+.food-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:13px}
+.food-choice{border:1px solid #eee1d1;background:#fff;border-radius:13px;padding:9px 3px;color:#665849;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:21px;touch-action:none}
+.food-choice span{font-size:10px}
+.drag-food{position:fixed;z-index:9999;transform:translate(-50%,-50%);font-size:38px;pointer-events:none;filter:drop-shadow(0 4px 5px #493b2d44)}
+.drag-food.feeding{animation:foodNudge .35s ease-in-out infinite alternate}
+.drag-food.bite-1{clip-path:polygon(0 0,100% 0,100% 65%,78% 65%,70% 82%,60% 65%,0 65%)}
+.drag-food.bite-2{clip-path:polygon(0 0,100% 0,100% 65%,78% 65%,70% 82%,60% 65%,50% 78%,40% 65%,0 65%)}
+.drag-food.bite-3{clip-path:polygon(0 0,100% 0,100% 65%,78% 65%,70% 82%,60% 65%,50% 78%,40% 65%,30% 78%,20% 65%,0 65%)}
+@keyframes foodNudge{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(.92)}}
+.character-wrap.chewing .mouth,.amara-wrap.chewing .amara-mouth{animation:chew .22s ease-in-out infinite alternate}
+@keyframes chew{from{transform:scaleY(.6)}to{transform:scaleY(1.8)}}
+@media(max-width:480px){.food-grid{grid-template-columns:repeat(4,1fr)}.bed{width:230px;right:2%;transform:scale(.82);transform-origin:bottom right}.character-wrap.sleeping{left:65%!important}.amara-wrap.sleeping{left:84%!important}}
