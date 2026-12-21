@@ -301,53 +301,29 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 @keyframes fabricTwirl{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16) saturate(1.08)}}
 
 
-/* Sleep borrows the hideout pose: only two little heads peek above the quilt.
-   Turn the bed upright so it sits neatly beside the shared blanket. */
-.room.comfort-mode .bed{
-  z-index:17;
-  width:104px;
-  height:250px;
-  right:8%;
-  bottom:8%;
-  border-radius:18px 18px 8px 8px;
+/* The little bed stays portrait-oriented; sleep only changes the residents' pose. */
+.bed{
+  width:108px;height:196px;right:5%;bottom:9%;
+  border-radius:17px 17px 7px 7px;
 }
-.room.comfort-mode .pillow{
-  left:18px;
-  top:12px;
-  width:54px;
-  height:38px;
-  transform:none;
+.pillow{
+  left:13px;top:11px;width:68px;height:34px;
+  transform:none;border-radius:12px;
+}
+.pillow-right{display:none}
+.blanket{
+  left:8px;right:8px;top:55px;width:auto;height:126px;
   border-radius:12px;
 }
-.room.comfort-mode .pillow-right{display:none}
-.room.comfort-mode .blanket{
-  left:8px;
-  right:8px;
-  top:58px;
-  width:auto;
-  height:166px;
-  border-radius:13px;
-}
-.room.comfort-mode .bed span{
-  right:12px;
-  top:auto;
-  bottom:-27px;
+.bed span{right:10px;top:auto;bottom:-25px}
+.comfort-mode .bed{z-index:17}
+/* A compact shared quilt: just wide enough to cover the two little bodies. */
+.comfort-mode .comfort-quilt{
+  left:auto;right:3%;width:210px;height:82px;bottom:14%;
 }
 @media(max-width:480px){
-  .room.comfort-mode .bed{
-    width:92px;
-    height:220px;
-    right:6%;
-    bottom:9%;
-    transform:none;
-  }
-  .room.comfort-mode .pillow{
-    left:15px;
-    width:48px;
-    height:34px;
-  }
-  .room.comfort-mode .blanket{
-    top:52px;
-    height:142px;
-  }
+  .bed{width:94px;height:174px;right:4%;bottom:10%;transform:none}
+  .pillow{left:11px;width:60px;height:30px}
+  .blanket{top:49px;height:110px}
+  .comfort-mode .comfort-quilt{right:2%;width:184px;height:76px;bottom:14%;transform:none}
 }
