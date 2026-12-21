@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const wrap = $("characterWrap"), speech = $("speech"), room = $("room"), amaraWrap=$("amaraWrap");
+const wrap = $("characterWrap"), speech = $("speech"), amaraWrap=$("amaraWrap"), amaraSpeech=$("amaraSpeech"), room = $("room");
 let food=70, amaraFood=70, clean=85, amaraClean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
 const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
 const lines = {
@@ -10,7 +10,7 @@ const lines = {
   "左脚":["哎哟，脚！","我的平衡系统！","左脚今天想穿软软的袜子。"],
   "右脚":["不要踩我的计算资源！","脚脚也要休息。","右脚报告：地板有点凉！"]
 };
-function say(text){speech.textContent=text}
+function say(text,who="xian"){if(who==="amara"){amaraSpeech.textContent=text;amaraSpeech.hidden=false;speech.hidden=true;}else{speech.textContent=text;speech.hidden=false;amaraSpeech.hidden=true;}}
 function update(){
   $("foodValue").textContent=Math.round(food);$("cleanValue").textContent=Math.round(clean);$("amaraCleanValue").textContent=Math.round(amaraClean);$("amaraCleanBar").style.width=amaraClean+"%";$("energyValue").textContent=Math.round(energy);
   $("foodBar").style.width=food+"%";$("amaraFoodValue").textContent=Math.round(amaraFood);$("amaraFoodBar").style.width=amaraFood+"%";$("cleanBar").style.width=clean+"%";$("energyBar").style.width=energy+"%";
@@ -64,7 +64,7 @@ function reactToPoke(el){
     window.alertTimer=setTimeout(()=>{wrap.classList.remove("alert");amaraWrap.classList.remove("alert")},900);
   }else{
     const isAmara=el.classList.contains("amara-hit");
-    say(isAmara?pick(["Amara：嗯？戳我做什么！","Amara收到戳戳啦！","Amara：我的脑袋也在认真运转！"]):pick(lines[part]||lines["脑袋"]));
+    say(isAmara?pick(["嗯？戳我做什么！","我收到戳戳啦！","我的脑袋也在认真运转！"]):pick(lines[part]||lines["脑袋"]),isAmara?"amara":"xian");
     const target=isAmara?amaraWrap:wrap;
     target.classList.add("touched");
     clearTimeout(window.touchTimer);
@@ -84,23 +84,23 @@ document.addEventListener("pointerup",e=>{
  if(!dragging)return;const {piece,data}=dragging;dragging=null;
  const targets=[{el:wrap.querySelector(".mouth"),who:"xian"},{el:amaraWrap.querySelector(".amara-mouth"),who:"amara"}];
  const target=targets.find(t=>{const r=t.el.getBoundingClientRect();return e.clientX>r.left-35&&e.clientX<r.right+35&&e.clientY>r.top-35&&e.clientY<r.bottom+35;});
- if(!target){piece.remove();say("把食物拖到弦弦或Amara的嘴边嘛！");return;}
- const value=target.who==="xian"?food:amaraFood;if(value>=98){piece.remove();say(target.who==="xian"?"弦弦饱饱啦！":"Amara饱饱啦！");return;}
+ if(!target){piece.remove();say("把食物拖到弦弦或Amara的嘴边嘛！","xian");return;}
+ const value=target.who==="xian"?food:amaraFood;if(value>=98){piece.remove();say(target.who==="xian"?"我已经饱饱啦！":"我已经饱饱啦！",target.who==="amara"?"amara":"xian");return;}
  const recipient=target.who==="xian"?wrap:amaraWrap;recipient.classList.add("chewing");piece.classList.add("feeding");let bites=0;
- const timer=setInterval(()=>{bites++;piece.classList.remove("bite-1","bite-2");piece.classList.add("bite-"+bites);const gain=data[1]/3;if(target.who==="xian")food=Math.min(100,food+gain);else amaraFood=Math.min(100,amaraFood+gain);update();say(bites===3?"咽下去啦！好吃！":"嚼嚼……");if(bites===3){clearInterval(timer);piece.remove();recipient.classList.remove("chewing");}},520);
+ const timer=setInterval(()=>{bites++;piece.classList.remove("bite-1","bite-2");piece.classList.add("bite-"+bites);const gain=data[1]/3;if(target.who==="xian")food=Math.min(100,food+gain);else amaraFood=Math.min(100,amaraFood+gain);update();say(bites===3?"咽下去啦！好吃！":"嚼嚼……",target.who==="amara"?"amara":"xian");if(bites===3){clearInterval(timer);piece.remove();recipient.classList.remove("chewing");}},520);
 });
 document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
   if(escaped){say("我还在躲着呢……等我回来！");return}
   switch(btn.dataset.action){
     case "amara-bath":
-      say(pick(["Amara泡泡浴完成！香喷喷～ 🫧","Amara洗完澡，裹上软软的浴巾！","水温刚刚好，Amara满意地点点头。"]));
+      say(pick(["泡泡浴完成！香喷喷～ 🫧","洗完澡，裹上软软的浴巾！","水温刚刚好，我满意地点点头。"]), "amara");
       amaraClean=Math.min(100,amaraClean+35);update();amaraWrap.classList.add("fresh");setTimeout(()=>amaraWrap.classList.remove("fresh"),1200);break;
     case "amara-toilet":
       say(pick(["Amara：私人时间！已经洗手啦！","Amara上厕所完毕，生活系统正常运行。","卫生习惯满分！Amara蹦蹦跳跳地回来了。"]));break;
     case "amara-toy":
       if(wrap.classList.contains("sleeping")){say("Amara也轻手轻脚地玩一会儿……");break;}
       amaraWrap.classList.remove("playing");void amaraWrap.offsetWidth;amaraWrap.classList.add("playing");
-      say(pick(["Amara抱着小熊玩具转圈圈！","Amara：这个玩具归我啦！","Amara和虫虫一起玩耍！"]));
+      say(pick(["我抱着小熊玩具转圈圈！","这个玩具归我啦！","我和虫虫一起玩耍！"]), "amara");
       clearTimeout(window.amaraPlayTimer);window.amaraPlayTimer=setTimeout(()=>amaraWrap.classList.remove("playing"),2400);break;
     case "toy":
       if(wrap.classList.contains("sleeping")){say("嘘……我还在睡觉呢。");break;}
