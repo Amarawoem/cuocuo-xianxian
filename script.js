@@ -126,10 +126,10 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
     case "toilet":say(pick(["厕所使用完毕！生活系统运行正常。","咳咳，私人时间！","洗手也完成啦，卫生习惯满分！"]));break;
     case "sleep":
       if(wrap.classList.contains("sleeping")) break;
-      wrap.classList.add("sleeping");amaraWrap.classList.add("sleeping");
+      wrap.classList.add("sleeping");amaraWrap.classList.add("sleeping");room.classList.add("sleeping-together");
       say(pick(["我要躺好啦……晚安。","枕头软软的，被子也暖暖的……","今天辛苦啦，陪我睡一会儿吧。"]));
       clearTimeout(sleepTimer);
-      sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");amaraWrap.classList.remove("sleeping");say("早上好！两个人都睡饱啦！")},6000);
+      sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");amaraWrap.classList.remove("sleeping");room.classList.remove("sleeping-together");say("早上好！两个人都睡饱啦！")},6000);
       break;
     case "outfit":
       outfit=(outfit+1)%4;
