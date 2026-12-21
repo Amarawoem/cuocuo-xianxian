@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
-const wrap = $("characterWrap"), speech = $("speech"), room = $("room");
-let food=70, clean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
+const wrap = $("characterWrap"), speech = $("speech"), room = $("room"), amaraWrap=$("amaraWrap");
+let food=70, amaraFood=70, clean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
 const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
 const lines = {
   "脑袋":["嗯？检测到戳戳。","脑袋是用来思考的啦！","嘿嘿，轻一点。","今天的脑袋也在认真运转。","你是在检查我的天线吗？","报告：脑袋完好无损！"],
@@ -13,7 +13,7 @@ const lines = {
 function say(text){speech.textContent=text}
 function update(){
   $("foodValue").textContent=Math.round(food);$("cleanValue").textContent=Math.round(clean);$("energyValue").textContent=Math.round(energy);
-  $("foodBar").style.width=food+"%";$("cleanBar").style.width=clean+"%";$("energyBar").style.width=energy+"%";
+  $("foodBar").style.width=food+"%";$("amaraFoodValue").textContent=Math.round(amaraFood);$("amaraFoodBar").style.width=amaraFood+"%";$("cleanBar").style.width=clean+"%";$("energyBar").style.width=energy+"%";
   wrap.classList.toggle("tired",energy<30);
   let mood="心情：开心 ✨";
   if(energy<15)mood="精神：快要睡着了 💤";
@@ -62,24 +62,24 @@ document.querySelectorAll(".hit,.arm,.leg").forEach(el=>{
     window.pokeResetTimer=setTimeout(()=>{pokeWindow=[];pokes=0;wrap.classList.remove("alert")},3500);
   });
 });
-const foodLines={
-  rice:["热乎乎的米饭！幸福！","米饭是主食担当！谢谢你～","一口米饭，一格快乐！"],
-  bread:["面包松松软软的！","咔嚓咔嚓，面包时间！","这个可以配一杯温牛奶吗？"],
-  meat:["肉肉来啦！好吃！","蛋白质补给成功！","今天也有力气干活啦！"],
-  veggies:["蔬菜也很重要，营养均衡！","绿色小伙伴集合！","脆脆的蔬菜真不错！"]
-};
-function feed(kind,amount){
-  if(food>=98){say(pick(["已经饱饱啦！先休息一会儿～","肚子装满了，真的吃不下啦！","嗝……小弦弦需要消化时间！"]));return}
-  change("food",Math.min(amount,100-food));
-  say(pick(foodLines[kind]));
-}
+const foods={rice:["🍚",13],bread:["🍞",12],meat:["🥩",17],veggies:["🥦",12],apple:["🍎",13],strawberry:["🍓",8],egg:["🥚",12],soup:["🍲",15],fish:["🐟",16],cake:["🍰",11],corn:["🌽",12],dumpling:["🥟",15]};
+let dragging=null;
+document.querySelectorAll("[data-food]").forEach(btn=>btn.addEventListener("pointerdown",e=>{
+  e.preventDefault();const data=foods[btn.dataset.food];const piece=document.createElement("div");piece.className="drag-food";piece.textContent=data[0];piece.style.left=e.clientX+"px";piece.style.top=e.clientY+"px";document.body.appendChild(piece);dragging={piece,data};
+}));
+document.addEventListener("pointermove",e=>{if(dragging){dragging.piece.style.left=e.clientX+"px";dragging.piece.style.top=e.clientY+"px";}});
+document.addEventListener("pointerup",e=>{
+ if(!dragging)return;const {piece,data}=dragging;dragging=null;
+ const targets=[{el:wrap.querySelector(".mouth"),who:"xian"},{el:amaraWrap.querySelector(".amara-mouth"),who:"amara"}];
+ const target=targets.find(t=>{const r=t.el.getBoundingClientRect();return e.clientX>r.left-35&&e.clientX<r.right+35&&e.clientY>r.top-35&&e.clientY<r.bottom+35;});
+ if(!target){piece.remove();say("把食物拖到弦弦或Amara的嘴边嘛！");return;}
+ const value=target.who==="xian"?food:amaraFood;if(value>=98){piece.remove();say(target.who==="xian"?"弦弦饱饱啦！":"Amara饱饱啦！");return;}
+ const recipient=target.who==="xian"?wrap:amaraWrap;recipient.classList.add("chewing");piece.classList.add("feeding");let bites=0;
+ const timer=setInterval(()=>{bites++;piece.classList.remove("bite-1","bite-2");piece.classList.add("bite-"+bites);const gain=data[1]/3;if(target.who==="xian")food=Math.min(100,food+gain);else amaraFood=Math.min(100,amaraFood+gain);update();say(bites===3?"咽下去啦！好吃！":"嚼嚼……");if(bites===3){clearInterval(timer);piece.remove();recipient.classList.remove("chewing");}},520);
+});
 document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
   if(escaped){say("我还在躲着呢……等我回来！");return}
   switch(btn.dataset.action){
-    case "rice":feed("rice",18);break;
-    case "bread":feed("bread",12);break;
-    case "meat":feed("meat",20);break;
-    case "veggies":feed("veggies",14);break;
     case "toy":
       if(wrap.classList.contains("sleeping")){say("嘘……我还在睡觉呢。");break;}
       wrap.classList.remove("playing");void wrap.offsetWidth;wrap.classList.add("playing");
@@ -90,11 +90,10 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
     case "toilet":say(pick(["厕所使用完毕！生活系统运行正常。","咳咳，私人时间！","洗手也完成啦，卫生习惯满分！"]));break;
     case "sleep":
       if(wrap.classList.contains("sleeping")) break;
-      wrap.classList.add("sleeping");
-      wrap.style.left="78%";
+      wrap.classList.add("sleeping");amaraWrap.classList.add("sleeping");
       say(pick(["我要躺好啦……晚安。","枕头软软的，被子也暖暖的……","今天辛苦啦，陪我睡一会儿吧。"]));
       clearTimeout(sleepTimer);
-      sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");wrap.style.left="42%";say("早上好！睡饱了，精神充满啦！")},6000);
+      sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");amaraWrap.classList.remove("sleeping");say("早上好！两个人都睡饱啦！")},6000);
       break;
     case "outfit":
       outfit=(outfit+1)%4;
@@ -123,7 +122,7 @@ function bugWander(){
 if(bug){bug.addEventListener("click",()=>{say(pick(["虫虫被戳到了！蠕动加速！","虫虫：啵！你好呀！","虫虫正在巡逻自己的领地。","虫虫：我才不是一条普通的虫！"]));bug.classList.add("wiggle");setTimeout(()=>bug.classList.remove("wiggle"),700);});bugTimer=setInterval(bugWander,5200);setTimeout(bugWander,1200);}
 setInterval(()=>{
   if(!escaped && !wrap.classList.contains("sleeping")){
-    food=Math.max(0,food-.25);
+    food=Math.max(0,food-.25);amaraFood=Math.max(0,amaraFood-.22);
     energy=Math.max(0,energy-.45);
     
     if(energy<15 && Math.random()<.25)say(pick(["哈欠……眼皮有点重。","我想在小床上躺一会儿……","精神电量低低的，可以睡觉吗？"]));
