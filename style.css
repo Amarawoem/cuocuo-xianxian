@@ -184,3 +184,48 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 .speech[hidden]{display:none}
 .amara-wrap.sleeping .amara-speech{top:-12px}
 @media(max-width:480px){.amara-speech{max-width:155px;font-size:11px}}
+
+/* The bug gets its own tiny speech bubble. */
+.bug-speech{
+ position:absolute;z-index:31;max-width:180px;left:50%;top:64%;
+ transform:translate(-50%,-100%);padding:7px 10px;border-radius:13px;
+ background:#f1f8df;color:#60704b;font-size:11px;line-height:1.4;
+ box-shadow:0 3px 12px #34451b22;text-align:center;pointer-events:none;
+}
+.bug-speech:after{content:"";position:absolute;left:50%;bottom:-6px;border:6px solid transparent;border-top-color:#f1f8df;border-bottom:0}
+.bug-speech[hidden]{display:none}
+/* Proper blanket hideout: both residents climb onto the mattress and tuck under a quilt. */
+.comfort-quilt{display:none;position:absolute;z-index:23;right:3%;bottom:14%;width:265px;height:96px;
+ background:linear-gradient(145deg,#c4c9b2,#9da88d);border:5px solid #e9e4d5;
+ border-radius:30px 25px 17px 17px;box-shadow:0 7px 14px #58432c30;pointer-events:none}
+.comfort-quilt:before{content:"";position:absolute;left:15px;right:15px;top:13px;height:9px;border-radius:50%;background:#e5e6d7aa}
+.comfort-quilt:after{content:"✦　♡　✦";position:absolute;right:18px;bottom:12px;color:#f8f0df;font-size:14px;letter-spacing:5px}
+.comfort-mode .comfort-quilt{display:block}
+.comfort-mode .character-wrap.comfort-hide{left:67%!important;bottom:22%!important;width:130px;height:170px;z-index:21;transform:translateX(-50%)!important}
+.comfort-mode .amara-wrap.comfort-hide{left:78%!important;bottom:22%!important;width:125px;height:165px;z-index:22;transform:translateX(-50%)!important}
+.comfort-mode .character-wrap.comfort-hide .character{transform:scale(.56)!important;transform-origin:50% 100%;top:12px}
+.comfort-mode .amara-wrap.comfort-hide .amara-character{transform:scale(.54);transform-origin:50% 100%;top:5px}
+.comfort-mode .character-wrap.comfort-hide .sleep-cover,
+.comfort-mode .amara-wrap.comfort-hide .amara-cover{display:none!important}
+.comfort-mode .character-wrap.comfort-hide .name-tag,
+.comfort-mode .amara-wrap.comfort-hide .amara-name{display:none}
+.comfort-mode .character-wrap.comfort-hide .speech,
+.comfort-mode .amara-wrap.comfort-hide .amara-speech{z-index:35;top:-4px}
+.comfort-mode .character-wrap.comfort-hide:after,
+.comfort-mode .amara-wrap.comfort-hide:after{content:"";display:none}
+.comfort-mode .bed{z-index:17}
+.comfort-mode .comfort-quilt{z-index:24}
+@media(max-width:480px){
+ .comfort-quilt{right:0;width:245px;height:90px;bottom:14%;transform:scale(.9);transform-origin:bottom right}
+ .comfort-mode .character-wrap.comfort-hide{left:66%!important;bottom:22%!important}
+ .comfort-mode .amara-wrap.comfort-hide{left:78%!important;bottom:22%!important}
+}
+/* Amara outfit changes get a little fashion-show twirl. */
+.amara-wrap.outfit-show .amara-character{animation:toyBounce .45s ease-in-out 3}
+.amara-wrap.outfit-show .amara-body{box-shadow:inset 0 -5px #c6b0aa,0 0 0 3px #fff4e9}
+/* Silly button: harmless room-wide cartoon chaos. */
+.room.gag-party{animation:gagWobble .22s ease-in-out 7}
+.room.gag-party .character-wrap,.room.gag-party .amara-wrap{animation:gagHop .35s ease-in-out 5}
+.room.gag-party .amara-bug{animation:bugWiggle .12s linear 12}
+@keyframes gagWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-.7deg)}75%{transform:rotate(.7deg)}}
+@keyframes gagHop{0%,100%{filter:none}50%{filter:hue-rotate(45deg);translate:0 -9px}}
