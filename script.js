@@ -1,6 +1,42 @@
 const $ = (id) => document.getElementById(id);
 const wrap = $("characterWrap"), speech = $("speech"), amaraWrap=$("amaraWrap"), amaraSpeech=$("amaraSpeech"), room = $("room");
-let food=70, amaraFood=70, clean=85, amaraClean=85, energy=80, pokes=0, escaped=false, outfit=0, amaraOutfit=0, gagCount=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
+let food=70, amaraFood=70, clean=85, amaraClean=85, energy=80, pokes=0, escaped=false, outfit=-1, amaraOutfit=-1, gagCount=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
+const wardrobes = {
+  xian: [
+    {name:"奶油针织", color:"#e8e0d1", pattern:"none", mark:"弦"},
+    {name:"海盐细条纹", color:"#dce7ed", pattern:"repeating-linear-gradient(0deg, transparent 0 8px, #91aabd 9px 11px, transparent 12px 17px)", mark:"弦"},
+    {name:"焦糖格纹", color:"#d8b99a", pattern:"repeating-linear-gradient(0deg, transparent 0 9px, #98765a 10px 12px, transparent 13px 20px), repeating-linear-gradient(90deg, transparent 0 9px, #98765a 10px 12px, transparent 13px 20px)", mark:"弦"},
+    {name:"森林小叶", color:"#c8d4b8", pattern:"radial-gradient(ellipse at 25% 30%, #718b68 0 3px, transparent 4px), radial-gradient(ellipse at 72% 68%, #718b68 0 3px, transparent 4px)", mark:"✦"},
+    {name:"午夜星点", color:"#687487", pattern:"radial-gradient(circle, #f5e6bd 0 2px, transparent 2.8px)", mark:"✦"},
+    {name:"樱桃小圆点", color:"#e8c9bd", pattern:"radial-gradient(circle, #a85d59 0 2px, transparent 2.8px)", mark:"弦"},
+    {name:"黑白棋盘", color:"#e7e4dc", pattern:"conic-gradient(#77736e 25%, transparent 0 50%, #77736e 0 75%, transparent 0)", mark:"弦"},
+    {name:"紫灰运动衫", color:"#aaa4b8", pattern:"repeating-linear-gradient(135deg, transparent 0 12px, #d8d2df 13px 16px, transparent 17px 25px)", mark:"♡"}
+  ],
+  amara: [
+    {name:"玫瑰奶油", color:"#ead8d4", pattern:"none", mark:"A"},
+    {name:"雾蓝条纹", color:"#d7e5f2", pattern:"repeating-linear-gradient(0deg, transparent 0 7px, #8caec8 8px 10px, transparent 11px 16px)", mark:"✦"},
+    {name:"莓果格纹", color:"#f0d4df", pattern:"repeating-linear-gradient(0deg, transparent 0 9px, #bd8398 10px 12px, transparent 13px 20px), repeating-linear-gradient(90deg, transparent 0 9px, #bd8398 10px 12px, transparent 13px 20px)", mark:"♡"},
+    {name:"奶茶小花", color:"#e8dfc4", pattern:"radial-gradient(circle at 25% 30%, #b68d64 0 2px, transparent 3px), radial-gradient(circle at 75% 70%, #b68d64 0 2px, transparent 3px)", mark:"✿"},
+    {name:"薄荷波点", color:"#d4dfc8", pattern:"radial-gradient(circle, #789777 0 2px, transparent 2.8px)", mark:"🍀"},
+    {name:"薰衣草星星", color:"#c9c2dc", pattern:"radial-gradient(circle, #fff0c9 0 2px, transparent 3px)", mark:"✦"},
+    {name:"樱桃棋盘", color:"#e6bfc0", pattern:"conic-gradient(#b86f78 25%, transparent 0 50%, #b86f78 0 75%, transparent 0)", mark:"♡"},
+    {name:"阳光斜纹", color:"#e8d19c", pattern:"repeating-linear-gradient(135deg, transparent 0 8px, #c29a53 9px 12px, transparent 13px 20px)", mark:"☀"}
+  ]
+};
+function dress(who) {
+  const isAmara=who==="amara", list=isAmara?wardrobes.amara:wardrobes.xian;
+  if(isAmara) amaraOutfit=(amaraOutfit+1)%list.length; else outfit=(outfit+1)%list.length;
+  const index=isAmara?amaraOutfit:outfit, item=list[index];
+  const body=(isAmara?amaraWrap:wrap).querySelector(isAmara?".amara-body":".body");
+  body.style.backgroundColor=item.color;
+  body.style.backgroundImage=item.pattern;
+  body.style.backgroundSize=item.pattern==="none"?"auto":(item.pattern.includes("conic-gradient")?"18px 18px":"22px 22px");
+  body.textContent=item.mark;
+  const host=isAmara?amaraWrap:wrap;
+  host.classList.remove("outfit-show");void host.offsetWidth;host.classList.add("outfit-show");
+  setTimeout(()=>host.classList.remove("outfit-show"),1400);
+  say(isAmara?pick([`换上「${item.name}」啦！`, "新衣服转一圈给你看！", "今天这套花纹很喜欢！"]):pick([`衣柜新款：「${item.name}」！`, "弦弦换好衣服啦！", "这件有花纹的也太好看了吧！"]),isAmara?"amara":"xian");
+}
 const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
 const lines = {
   "脑袋":["嗯？检测到戳戳。","脑袋是用来思考的啦！","嘿嘿，轻一点。","今天的脑袋也在认真运转。","你是在检查我的天线吗？","报告：脑袋完好无损！"],
@@ -99,12 +135,7 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
       amaraClean=Math.min(100,amaraClean+35);update();amaraWrap.classList.add("fresh");setTimeout(()=>amaraWrap.classList.remove("fresh"),1200);break;
     case "amara-toilet":
       say(pick(["Amara：私人时间！已经洗手啦！","Amara上厕所完毕，生活系统正常运行。","卫生习惯满分！Amara蹦蹦跳跳地回来了。"]));break;
-    case "amara-outfit":
-      amaraOutfit=(amaraOutfit+1)%5;
-      amaraWrap.querySelector(".amara-body").style.background=["linear-gradient(135deg,#ead8d4,#c9d5cf)","linear-gradient(135deg,#d7e5f2,#a9bfd6)","linear-gradient(135deg,#f0d4df,#d7a8bc)","linear-gradient(135deg,#e8dfc4,#c7ad7b)","linear-gradient(135deg,#d4dfc8,#9eb18f)"][amaraOutfit];
-      amaraWrap.querySelector(".amara-body").textContent=["A","✦","♡","☀","🍀"][amaraOutfit];
-      amaraWrap.classList.remove("outfit-show");void amaraWrap.offsetWidth;amaraWrap.classList.add("outfit-show");setTimeout(()=>amaraWrap.classList.remove("outfit-show"),1400);
-      say(pick(["换上新衣服啦！","今天穿得漂漂亮亮！","这套衣服很适合我！","新衣服转一圈给你看！"]), "amara");break;
+    case "amara-outfit": dress("amara");break;
     case "gag":
       gagCount++;
       room.classList.remove("gag-party");void room.offsetWidth;room.classList.add("gag-party");
@@ -131,10 +162,7 @@ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("cl
       clearTimeout(sleepTimer);
       sleepTimer=setTimeout(()=>{change("energy",55);wrap.classList.remove("sleeping");amaraWrap.classList.remove("sleeping");room.classList.remove("sleeping-together");say("早上好！两个人都睡饱啦！")},6000);
       break;
-    case "outfit":
-      outfit=(outfit+1)%4;
-      wrap.querySelector(".body").style.background=["#e8e0d1","#d9e3ed","#e8c9bd","#c8d4b8"][outfit];
-      say(pick(["换回舒服的家居服！","今天穿蓝色，清爽！","今天穿暖暖的粉色！","今天穿植物绿，像小盆栽！"]));break;
+    case "outfit": dress("xian");break;
   }
 }));
 $("lampBtn").addEventListener("click",()=>{
