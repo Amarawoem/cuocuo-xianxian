@@ -266,3 +266,25 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
    transform:scale(.9);transform-origin:bottom right;
  }
 }
+
+
+/* Shared quilt spans BOTH sleepers instead of cutting through their sides. */
+.room.sleeping-together .comfort-quilt{
+  left:35%;
+  right:1%;
+  width:auto;
+  bottom:13%;
+  height:100px;
+  z-index:12;
+  border-radius:30px 28px 18px 18px;
+}
+@media(max-width:480px){
+  .room.sleeping-together .comfort-quilt{
+    left:32%;
+    right:0;
+    width:auto;
+    height:92px;
+    bottom:13%;
+    transform:none;
+  }
+}
