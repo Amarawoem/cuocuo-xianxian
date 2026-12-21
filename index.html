@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4e8d7">
   <title>搓搓弦弦 · Xianxian's little room</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <main class="app">
@@ -19,7 +19,7 @@
       <div class="shelf"><span>📚</span><span>🪴</span><span>🧸</span></div>
       <div class="room-title">弦弦的小窝</div>
       <div class="lamp-glow"></div>
-      <div class="bed"><div class="pillow pillow-left"></div><div class="pillow pillow-right"></div><div class="blanket"></div><span>zzz</span></div>
+      <div class="bed"><div class="pillow pillow-left"></div><div class="pillow pillow-right"></div><div class="blanket"></div><span>zzz</span></div><div class="comfort-quilt" id="comfortQuilt" aria-hidden="true"></div>
       <div class="rug"></div>
 
       <div class="character-wrap" id="characterWrap">
@@ -35,7 +35,7 @@
         <div class="sleep-cover" aria-hidden="true"></div><div class="name-tag">弦弦</div>
       </div>
       <div class="amara-wrap" id="amaraWrap"><div class="amara-speech" id="amaraSpeech" aria-live="polite" hidden></div><div class="amara-name">Amara</div><div class="amara-character"><div class="amara-ear"></div><button class="amara-head amara-hit" data-part="Amara的脑袋" aria-label="戳戳Amara的脑袋"><span class="amara-eyes">•　•</span><span class="amara-mouth">⌣</span></button><button class="amara-body amara-hit" data-part="Amara的肚子">A</button><div class="amara-arm left amara-hit" data-part="Amara的左手"></div><div class="amara-arm right amara-hit" data-part="Amara的右手"></div><div class="amara-leg left amara-hit" data-part="Amara的左脚"></div><div class="amara-leg right amara-hit" data-part="Amara的右脚"></div></div><div class="amara-cover"></div></div>
-      <div class="amara-bug" id="amaraBug" role="button" aria-label="戳戳Amara虫虫" title="戳戳虫虫">🐛</div>
+      <div class="bug-speech" id="bugSpeech" aria-live="polite" hidden></div><div class="amara-bug" id="amaraBug" role="button" aria-label="戳戳Amara虫虫" title="戳戳虫虫">🐛</div>
       <div class="floor"></div>
       <div class="escape-note" id="escapeNote"></div>
     </section>
@@ -66,11 +66,13 @@
         <button data-action="amara-bath">🛁 <span>Amara洗澡</span></button>
         <button data-action="amara-toilet">🚽 <span>Amara上厕所</span></button>
         <button data-action="amara-toy">🧸 <span>Amara玩玩具</span></button>
+        <button data-action="amara-outfit">👗 <span>Amara换衣服</span></button>
+        <button data-action="gag">🤡 <span>恶搞一下</span></button>
       </div>
     </section>
 
     <footer>轻轻戳戳可以，连续猛戳会触发逃跑协议。请给弦弦留一点休息时间 ♡</footer>
   </main>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
