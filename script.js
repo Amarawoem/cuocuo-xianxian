@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const wrap = $("characterWrap"), speech = $("speech"), room = $("room"), amaraWrap=$("amaraWrap");
-let food=70, amaraFood=70, clean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
+let food=70, amaraFood=70, clean=85, amaraClean=85, energy=80, pokes=0, escaped=false, outfit=0, lights=true, escapeTimer, pokeWindow=[], sleepTimer;
 const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
 const lines = {
   "脑袋":["嗯？检测到戳戳。","脑袋是用来思考的啦！","嘿嘿，轻一点。","今天的脑袋也在认真运转。","你是在检查我的天线吗？","报告：脑袋完好无损！"],
@@ -12,7 +12,7 @@ const lines = {
 };
 function say(text){speech.textContent=text}
 function update(){
-  $("foodValue").textContent=Math.round(food);$("cleanValue").textContent=Math.round(clean);$("energyValue").textContent=Math.round(energy);
+  $("foodValue").textContent=Math.round(food);$("cleanValue").textContent=Math.round(clean);$("amaraCleanValue").textContent=Math.round(amaraClean);$("amaraCleanBar").style.width=amaraClean+"%";$("energyValue").textContent=Math.round(energy);
   $("foodBar").style.width=food+"%";$("amaraFoodValue").textContent=Math.round(amaraFood);$("amaraFoodBar").style.width=amaraFood+"%";$("cleanBar").style.width=clean+"%";$("energyBar").style.width=energy+"%";
   wrap.classList.toggle("tired",energy<30);
   let mood="心情：开心 ✨";
@@ -33,35 +33,47 @@ function resetEscape(){
   escaped=false;wrap.classList.remove("escape","alert");$("escapeNote").textContent="";
   pokes=0;wrap.style.left="42%";say("我回来啦……刚才跑得有点累。");
 }
-// Gentle taps are friendly. Only a rapid burst of repeated taps triggers the escape protocol.
-document.querySelectorAll(".hit,.arm,.leg").forEach(el=>{
-  el.addEventListener("click",()=>{
-    if(escaped || wrap.classList.contains("sleeping")) return;
-    const part=el.dataset.part||"脑袋";
-    const now=Date.now();
-    pokeWindow=pokeWindow.filter(t=>now-t<3500);
-    pokeWindow.push(now);
-    pokes=pokeWindow.length;
-    if(pokes>=5){
-      escaped=true;wrap.classList.remove("alert");wrap.classList.add("alert","escape");
-      say("呜哇！戳戳太密集啦，我先躲一下！");
-      $("escapeNote").textContent="弦弦跑去安全角落啦，过一会儿就回来～";
-      clearTimeout(escapeTimer);escapeTimer=setTimeout(()=>{pokeWindow=[];resetEscape()},4200);
-    }else if(pokes>=3){
-      wrap.classList.add("alert");
-      say(pick(["慢一点嘛，我收到啦！","连续戳戳有点痒！","给我的小脑袋一点缓冲时间嘛～"]));
-      clearTimeout(window.alertTimer);
-      window.alertTimer=setTimeout(()=>wrap.classList.remove("alert"),900);
-    }else{
-      say(pick(lines[part]||lines["脑袋"]));
-      wrap.classList.add("touched");
-      clearTimeout(window.touchTimer);
-      window.touchTimer=setTimeout(()=>wrap.classList.remove("touched"),500);
-    }
-    clearTimeout(window.pokeResetTimer);
-    window.pokeResetTimer=setTimeout(()=>{pokeWindow=[];pokes=0;wrap.classList.remove("alert")},3500);
-  });
-});
+// Both residents can be gently poked. Rapid repeated pokes make them seek comfort together.
+function reactToPoke(el){
+  if(escaped || wrap.classList.contains("sleeping")) return;
+  const now=Date.now();
+  pokeWindow=pokeWindow.filter(t=>now-t<3500);
+  pokeWindow.push(now);pokes=pokeWindow.length;
+  const part=el.dataset.part||"脑袋";
+  if(pokes>=5){
+    escaped=true;
+    wrap.classList.add("comfort-hide");
+    amaraWrap.classList.add("comfort-hide");
+    room.classList.add("comfort-mode");
+    say(pick(["戳戳太猛烈啦！两个人蹲下来抱成一团！","Amara躲进弦弦怀里了……先一起躲一会儿！","两个人钻进被窝，只露出两颗小脑袋！"]));
+    $("escapeNote").textContent="暂时进入抱抱避难模式……过一会儿就好啦。";
+    clearTimeout(escapeTimer);
+    escapeTimer=setTimeout(()=>{
+      escaped=false;
+      wrap.classList.remove("comfort-hide");
+      amaraWrap.classList.remove("comfort-hide");
+      room.classList.remove("comfort-mode");
+      $("escapeNote").textContent="";
+      pokeWindow=[];pokes=0;
+      say("好啦，我们又探出脑袋啦！");
+    },5200);
+  }else if(pokes>=3){
+    wrap.classList.add("alert");amaraWrap.classList.add("alert");
+    say(pick(["慢一点嘛，两个人都收到戳戳啦！","Amara：嘿！弦弦：我也觉得有点痒！","连续戳戳警报！我们要抱团防御了！"]));
+    clearTimeout(window.alertTimer);
+    window.alertTimer=setTimeout(()=>{wrap.classList.remove("alert");amaraWrap.classList.remove("alert")},900);
+  }else{
+    const isAmara=el.classList.contains("amara-hit");
+    say(isAmara?pick(["Amara：嗯？戳我做什么！","Amara收到戳戳啦！","Amara：我的脑袋也在认真运转！"]):pick(lines[part]||lines["脑袋"]));
+    const target=isAmara?amaraWrap:wrap;
+    target.classList.add("touched");
+    clearTimeout(window.touchTimer);
+    window.touchTimer=setTimeout(()=>target.classList.remove("touched"),500);
+  }
+  clearTimeout(window.pokeResetTimer);
+  window.pokeResetTimer=setTimeout(()=>{pokeWindow=[];pokes=0;wrap.classList.remove("alert");amaraWrap.classList.remove("alert")},3500);
+}
+document.querySelectorAll(".hit,.arm,.leg,.amara-hit").forEach(el=>el.addEventListener("click",()=>reactToPoke(el)));
 const foods={rice:["🍚",13],bread:["🍞",12],meat:["🥩",17],veggies:["🥦",12],apple:["🍎",13],strawberry:["🍓",8],egg:["🥚",12],soup:["🍲",15],fish:["🐟",16],cake:["🍰",11],corn:["🌽",12],dumpling:["🥟",15]};
 let dragging=null;
 document.querySelectorAll("[data-food]").forEach(btn=>btn.addEventListener("pointerdown",e=>{
@@ -80,6 +92,16 @@ document.addEventListener("pointerup",e=>{
 document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
   if(escaped){say("我还在躲着呢……等我回来！");return}
   switch(btn.dataset.action){
+    case "amara-bath":
+      say(pick(["Amara泡泡浴完成！香喷喷～ 🫧","Amara洗完澡，裹上软软的浴巾！","水温刚刚好，Amara满意地点点头。"]));
+      amaraClean=Math.min(100,amaraClean+35);update();amaraWrap.classList.add("fresh");setTimeout(()=>amaraWrap.classList.remove("fresh"),1200);break;
+    case "amara-toilet":
+      say(pick(["Amara：私人时间！已经洗手啦！","Amara上厕所完毕，生活系统正常运行。","卫生习惯满分！Amara蹦蹦跳跳地回来了。"]));break;
+    case "amara-toy":
+      if(wrap.classList.contains("sleeping")){say("Amara也轻手轻脚地玩一会儿……");break;}
+      amaraWrap.classList.remove("playing");void amaraWrap.offsetWidth;amaraWrap.classList.add("playing");
+      say(pick(["Amara抱着小熊玩具转圈圈！","Amara：这个玩具归我啦！","Amara和虫虫一起玩耍！"]));
+      clearTimeout(window.amaraPlayTimer);window.amaraPlayTimer=setTimeout(()=>amaraWrap.classList.remove("playing"),2400);break;
     case "toy":
       if(wrap.classList.contains("sleeping")){say("嘘……我还在睡觉呢。");break;}
       wrap.classList.remove("playing");void wrap.offsetWidth;wrap.classList.add("playing");
@@ -122,6 +144,7 @@ function bugWander(){
 if(bug){bug.addEventListener("click",()=>{say(pick(["虫虫被戳到了！蠕动加速！","虫虫：啵！你好呀！","虫虫正在巡逻自己的领地。","虫虫：我才不是一条普通的虫！"]));bug.classList.add("wiggle");setTimeout(()=>bug.classList.remove("wiggle"),700);});bugTimer=setInterval(bugWander,5200);setTimeout(bugWander,1200);}
 setInterval(()=>{
   if(!escaped && !wrap.classList.contains("sleeping")){
+    clean=Math.max(0,clean-.08);amaraClean=Math.max(0,amaraClean-.08);
     food=Math.max(0,food-.25);amaraFood=Math.max(0,amaraFood-.22);
     energy=Math.max(0,energy-.45);
     
