@@ -229,3 +229,40 @@ button{font:inherit;cursor:pointer}.app{width:min(760px,100%);margin:auto;paddin
 .room.gag-party .amara-bug{animation:bugWiggle .12s linear 12}
 @keyframes gagWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-.7deg)}75%{transform:rotate(.7deg)}}
 @keyframes gagHop{0%,100%{filter:none}50%{filter:hue-rotate(45deg);translate:0 -9px}}
+
+
+/* One shared oversized quilt for the two sleepy roommates. */
+.room.sleeping-together .comfort-quilt{
+  display:block;
+  z-index:10;
+  right:2%;
+  bottom:13%;
+  width:270px;
+  height:105px;
+  border-radius:32px 30px 18px 18px;
+  background:linear-gradient(145deg,#cbd0bb,#a6b197);
+  border:5px solid #eee9dc;
+  box-shadow:0 7px 16px #58432c35,inset 0 4px 10px #ffffff30;
+}
+.room.sleeping-together .comfort-quilt:before{
+  left:18px;right:18px;top:12px;height:10px;
+}
+.room.sleeping-together .comfort-quilt:after{
+  content:"✦　♡　✦　♡　✦";
+  right:22px;bottom:13px;
+}
+.room.sleeping-together .character-wrap.sleeping .sleep-cover,
+.room.sleeping-together .amara-wrap.sleeping .amara-cover{
+  display:none!important;
+}
+.room.sleeping-together .character-wrap.sleeping,
+.room.sleeping-together .amara-wrap.sleeping{
+  z-index:8;
+}
+.room.sleeping-together .comfort-quilt{z-index:12}
+@media(max-width:480px){
+ .room.sleeping-together .comfort-quilt{
+   right:-1%;bottom:13%;width:255px;height:100px;
+   transform:scale(.9);transform-origin:bottom right;
+ }
+}
